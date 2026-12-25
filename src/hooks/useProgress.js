@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState } from "react";
 import {
   getMyProgress,
@@ -8,6 +7,8 @@ import {
 
 export function useProgress(user) {
   const [solved, setSolved] = useState([]);
+  const [currentStreak, setCurrentStreak] = useState(0);
+  const [longestStreak, setLongestStreak] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -23,6 +24,9 @@ export function useProgress(user) {
         .filter((day) => Number.isInteger(day));
 
       setSolved([...new Set(solvedDays)]);
+
+      setCurrentStreak(data.currentStreak ?? 0);
+      setLongestStreak(data.longestStreak ?? 0);
     } catch (error) {
       setError(
         error.response?.data?.message ||
@@ -36,6 +40,8 @@ export function useProgress(user) {
   useEffect(() => {
     if (!user) {
       setSolved([]);
+      setCurrentStreak(0);
+      setLongestStreak(0);
       setError("");
       return;
     }
@@ -70,6 +76,8 @@ export function useProgress(user) {
     solved,
     percent,
     completedDays,
+    currentStreak,
+    longestStreak,
     markSolved,
     loading,
     error,

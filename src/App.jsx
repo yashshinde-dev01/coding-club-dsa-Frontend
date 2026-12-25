@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import MainLayout from "./components/layout/MainLayout";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
@@ -34,6 +33,8 @@ function App() {
     solved,
     percent,
     completedDays,
+    currentStreak,
+    longestStreak,
     markSolved,
     loading: progressLoading,
     error: progressError,
@@ -170,6 +171,8 @@ function App() {
             percent={percent}
             phases={phases}
             currentDay={currentDay}
+            currentStreak={currentStreak}
+            longestStreak={longestStreak}
             onNavigate={navigate}
             onOpenDay={openDay}
           />

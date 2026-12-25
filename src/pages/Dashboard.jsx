@@ -12,6 +12,8 @@ export function Dashboard({
   percent,
   phases,
   currentDay,
+  currentStreak,
+  longestStreak,
   onNavigate,
   onOpenDay,
 }) {
@@ -71,8 +73,17 @@ export function Dashboard({
       </div>
 
       <div className="grid grid-cols-[1.35fr_1fr] max-[580px]:grid-cols-1 gap-[13px] mb-[32px]">
-        <StreakCard nextDay={nextDay} onOpenDay={onOpenDay} />
-        <RoadmapProgress solvedCount={solved.length} percent={percent} />
+        <StreakCard
+          nextDay={nextDay}
+          onOpenDay={onOpenDay}
+          currentStreak={currentStreak}
+          longestStreak={longestStreak}
+        />
+
+        <RoadmapProgress
+          solvedCount={solved.length}
+          percent={percent}
+        />
       </div>
 
       <div className="flex items-end max-[580px]:items-start justify-between mb-[13px] gap-[15px]">
