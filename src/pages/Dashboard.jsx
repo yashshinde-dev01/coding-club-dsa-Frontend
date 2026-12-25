@@ -11,10 +11,18 @@ export function Dashboard({
   solved,
   percent,
   phases,
+  currentDay,
   onNavigate,
   onOpenDay,
 }) {
-  const nextDay = getNextDay(solved);
+  const nextDay = getNextDay(solved, currentDay);
+
+  // Find the current roadmap phase using backend day status
+  const currentPhase = phases.find(
+    (phase) =>
+      currentDay >= phase.range[0] &&
+      currentDay <= phase.range[1]
+  );
 
   return (
     <>
@@ -53,8 +61,12 @@ export function Dashboard({
         />
         <StatsCard
           label="Current focus"
-          value="Arrays"
-          note="Coming up in the roadmap"
+          value={currentPhase?.name || "Not started"}
+          note={
+            currentPhase
+              ? `Days ${currentPhase.range[0]}–${currentPhase.range[1]}`
+              : "Challenge has not started"
+          }
         />
       </div>
 
@@ -68,7 +80,7 @@ export function Dashboard({
           <h2 className="text-[16px] tracking-[-0.3px] mt-0 mb-[4px] text-[#293646] font-bold">
             Roadmap preview
           </h2>
-          <p className="text-[11px] text-[#8993a0] m-0">
+          <p className="text-[11px] text-[#8993a0] m-0 leading-[1.6]">
             See the topics covered in the challenge.
           </p>
         </div>

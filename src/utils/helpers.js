@@ -1,11 +1,16 @@
-import { DEMO_UNLOCKED_DAYS } from "./constants";
 
-export function isDayLocked(day) {
-  return day > DEMO_UNLOCKED_DAYS;
+export function isDayLocked(day, currentDay) {
+  return day > currentDay;
 }
 
-export function getNextDay(solved) {
-  return Math.min(Math.max(...solved, 0) + 1, DEMO_UNLOCKED_DAYS);
+export function getNextDay(solved, currentDay) {
+  for (let day = 1; day <= currentDay; day++) {
+    if (!solved.includes(day)) {
+      return day;
+    }
+  }
+
+  return currentDay;
 }
 
 export function getDaysInPhase(days, phase) {

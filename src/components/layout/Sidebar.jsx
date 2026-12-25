@@ -22,6 +22,7 @@ export function Sidebar({
           onClick={onCloseMobileNav}
         />
       )}
+
       <aside
         className={`w-[252px] max-[1100px]:w-[225px] bg-white border-r border-[#e8ebef] fixed inset-y-0 left-0 flex flex-col pt-[27px] px-[18px] pb-[18px] z-20 max-[800px]:transition-transform max-[800px]:duration-200 max-[800px]:ease-out max-[800px]:shadow-[12px_0_30px_rgba(24,38,53,0.08)] ${
           mobileNavOpen
@@ -29,10 +30,16 @@ export function Sidebar({
             : "max-[800px]:-translate-x-full"
         }`}
       >
+        {/* Coding Club Logo */}
         <div className="flex items-center gap-[11px] px-[9px] pb-[34px]">
-          <div className="w-[38px] h-[38px] rounded-[11px] bg-[#243e62] text-white grid place-items-center text-[12px] font-extrabold tracking-[-0.4px] shrink-0">
-            CC
+          <div className="w-[44px] h-[44px] rounded-full border-2 border-black overflow-hidden shrink-0">
+            <img
+              src="https://scontent.cdninstagram.com/v/t51.2885-19/383774606_630188382333668_2660391563510280691_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=111&ig_cache_key=GI7v3xbkqqsqJz0CAPPxeRoInOskbkULAAAB1501500j-ccb7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy42MjUuQzMifQ%3D%3D&_nc_ohc=dR-uK5-T1YAQ7kNvwFBdBW6&_nc_oc=AdpxDOrqgoAlP7WQshYRfymtnil1ekK2JEMMAr3HafgJVE5ezgrEziSVvq3xTv7DUk0&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_ss=7bb8c&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQUCTnF76Dg_Z4rdhfzMSXNJVsJDyJrrUkAT9kd0MJyd1w&oe=6B341416"
+              alt="Coding Club Logo"
+              className="w-full h-full object-cover scale-110"
+            />
           </div>
+
           <div>
             <strong className="block text-[15px] tracking-[-0.2px] text-[#202a36]">
               Coding Club
@@ -46,10 +53,12 @@ export function Sidebar({
         <div className="text-[10px] font-[750] tracking-[1.15px] text-[#8a95a3] px-[12px] pb-[11px]">
           WORKSPACE
         </div>
+
         <nav className="grid gap-[5px]" aria-label="Main navigation">
           {navItems.map(([id, label]) => {
             const isActive =
               page === id || (id === "roadmap" && page === "day");
+
             return (
               <button
                 type="button"
@@ -77,14 +86,18 @@ export function Sidebar({
             <span className="text-[9px] font-[750] tracking-[1.15px] text-[#8a95a3]">
               YOUR CHALLENGE
             </span>
+
             <strong className="block mt-[9px] text-[16px] text-[#26394f]">
               {completedDays} of {TOTAL_DAYS} days
             </strong>
+
             <ProgressBar percent={percent} size="mini" />
+
             <small className="text-[10px] text-[#7f8995] leading-[1.45] block">
               Keep showing up. One problem at a time.
             </small>
           </div>
+
           <button
             type="button"
             className="flex items-center w-full border-0 border-t border-[#edf0f3] bg-white pt-[15px] px-[5px] pb-[3px] text-left gap-[10px] cursor-pointer"
@@ -93,6 +106,7 @@ export function Sidebar({
             <span className="w-[34px] h-[34px] rounded-full bg-[#e8edf4] text-[#365574] grid place-items-center text-[13px] font-[750] shrink-0">
               {formatUserInitial(user.username)}
             </span>
+
             <span className="grid gap-[3px] min-w-0">
               <strong className="text-[12px] text-[#303b48]">
                 {user.username}
@@ -101,6 +115,7 @@ export function Sidebar({
                 Student account
               </small>
             </span>
+
             <span className="ml-auto text-[#8b95a1] text-[20px] tracking-[1px]">
               ···
             </span>

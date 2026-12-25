@@ -81,9 +81,6 @@ export function Register({ onSubmit, onSwitchToLogin, notice }) {
           Sign in
         </button>
       </p>
-      <p className="text-center text-[#a0a8b1] text-[9px] leading-[1.5] mb-0">
-        Frontend preview · Demo forms only · No account data is sent anywhere
-      </p>
     </AuthLayout>
   );
 }

@@ -3,7 +3,13 @@ import DayGrid from "../components/roadmap/DayGrid";
 import { TOTAL_DAYS } from "../utils/constants";
 import { getDaysInPhase } from "../utils/helpers";
 
-export function Roadmap({ phases, days, solved, onOpenDay }) {
+export function Roadmap({
+  phases,
+  days,
+  solved,
+  currentDay,
+  onOpenDay,
+}) {
   return (
     <>
       <div className="flex items-center justify-between gap-[22px] mb-[22px] max-[580px]:items-start max-[580px]:flex-col max-[580px]:mb-[20px]">
@@ -19,6 +25,7 @@ export function Roadmap({ phases, days, solved, onOpenDay }) {
             schedule allows.
           </p>
         </div>
+
         <div className="border-l border-[#e4e8ed] pl-[20px] min-w-[85px] max-[580px]:self-start max-[580px]:border-l-0 max-[580px]:border-t max-[580px]:border-[#e4e8ed] max-[580px]:pt-[10px] max-[580px]:pl-0 max-[580px]:w-full">
           <strong className="text-[23px] text-[#304c6d] block tracking-[-0.7px]">
             {solved.length}
@@ -34,9 +41,11 @@ export function Roadmap({ phases, days, solved, onOpenDay }) {
         <span className="flex items-center gap-[7px] text-[10px] text-[#7c8794]">
           <i className="w-[7px] h-[7px] rounded-full bg-[#6f9a79]" /> Completed
         </span>
+
         <span className="flex items-center gap-[7px] text-[10px] text-[#7c8794]">
           <i className="w-[7px] h-[7px] rounded-full bg-[#6486ad]" /> Available
         </span>
+
         <span className="flex items-center gap-[7px] text-[10px] text-[#7c8794]">
           <i className="inline-block relative w-[11px] h-[10px] flex-[0_0_11px] mr-0 not-italic text-[#9ba5b0] text-[12px] before:content-[''] before:absolute before:left-[2px] before:-top-[3px] before:w-[6px] before:h-[6px] before:border-[1.4px] before:border-[#9ba5b0] before:border-b-0 before:rounded-t-[5px] after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-[10px] after:h-[7px] after:bg-[#9ba5b0] after:rounded-[2px]" />{" "}
           Locked
@@ -50,9 +59,11 @@ export function Roadmap({ phases, days, solved, onOpenDay }) {
             key={phase.name}
           >
             <TopicHeader phase={phase} phaseIndex={phaseIndex} />
+
             <DayGrid
               days={getDaysInPhase(days, phase)}
               solved={solved}
+              currentDay={currentDay}
               onOpenDay={onOpenDay}
             />
           </section>
