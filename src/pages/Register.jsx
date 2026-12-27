@@ -28,7 +28,7 @@ export function Register({ onSubmit, onSwitchToLogin, notice }) {
           Username
           <input
             name="username"
-            placeholder="e.g. yashshinde"
+            placeholder="e.g. username"
             autoComplete="username"
             required
             className="w-full h-[42px] border border-[#dfe5eb] rounded-[6px] px-[12px] text-[#344253] bg-white text-[11px] font-normal outline-none placeholder:text-[#b0b8c1] focus:border-[#7e9cbd] focus:shadow-[0_0_0_3px_#edf3f8]"
