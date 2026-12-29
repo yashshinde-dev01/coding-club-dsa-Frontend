@@ -1,6 +1,11 @@
+
 import QuestionCard from "./QuestionCard";
 
-export function QuestionList({ questions }) {
+export function QuestionList({
+  questions = [],
+  optionalSolved = [],
+  onOptionalSolve,
+}) {
   return (
     <section>
       <div className="flex items-end max-[580px]:items-start justify-between mb-[13px] gap-[15px]">
@@ -17,9 +22,15 @@ export function QuestionList({ questions }) {
           {questions.length} EXTRA
         </span>
       </div>
+
       <div className="grid gap-[10px]">
         {questions.map((question) => (
-          <QuestionCard key={question._id} question={question} />
+          <QuestionCard
+            key={question._id}
+            question={question}
+            submitted={optionalSolved.includes(String(question._id))}
+            onSubmit={() => onOptionalSolve(question._id)}
+          />
         ))}
       </div>
     </section>

@@ -1,4 +1,3 @@
-
 import api from "./api";
 import { TOTAL_DAYS } from "../utils/constants";
 import { formatPercent } from "../utils/formatters";
@@ -13,6 +12,12 @@ export async function getMyProgress() {
 export async function markQuestionSolved(questionId) {
   const response = await api.post(`/progress/solve/${questionId}`);
   return response.data;
+}
+
+// Fetch logged-in user's solved optional questions
+export async function getOptionalProgress() {
+  const response = await api.get("/progress/optional-progress");
+  return response.data.data;
 }
 
 // Calculate progress percentage

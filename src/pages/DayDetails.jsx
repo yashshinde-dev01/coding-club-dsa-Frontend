@@ -3,7 +3,14 @@ import SolveButton from "../components/questions/SolveButton";
 import QuestionList from "../components/questions/QuestionList";
 import { formatDayNumber } from "../utils/formatters";
 
-export function DayDetails({ record, solved, onBack, onSolve }) {
+export function DayDetails({
+  record,
+  solved,
+  optionalSolved,
+  onBack,
+  onSolve,
+  onOptionalSolve,
+}) {
   if (!record) {
     return (
       <div className="py-10 text-center">
@@ -120,7 +127,11 @@ export function DayDetails({ record, solved, onBack, onSolve }) {
         </section>
       )}
 
-      <QuestionList questions={record.optionalQuestions} />
+      <QuestionList
+        questions={record.optionalQuestions}
+        optionalSolved={optionalSolved}
+        onOptionalSolve={onOptionalSolve}
+      />
     </>
   );
 }

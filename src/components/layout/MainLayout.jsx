@@ -1,3 +1,4 @@
+
 import Sidebar from "./Sidebar";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
@@ -9,6 +10,7 @@ export function MainLayout({
   completedDays,
   percent,
   user,
+  coins,
   mobileNavOpen,
   onToggleMobileNav,
   onCloseMobileNav,
@@ -35,6 +37,7 @@ export function MainLayout({
           selectedDay={selectedDay}
           navItems={navItems}
           user={user}
+          coins={coins}
           mobileNavOpen={mobileNavOpen}
           onToggleMobileNav={onToggleMobileNav}
         />

@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import MainLayout from "./components/layout/MainLayout";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
@@ -12,6 +13,7 @@ import NotFound from "./pages/NotFound";
 import { useAuth } from "./hooks/useAuth";
 import { useProgress } from "./hooks/useProgress";
 import { useQuestions } from "./hooks/useQuestions";
+import { useCoins } from "./hooks/useCoins";
 import { navItems } from "./utils/constants";
 import Loader from "./components/common/Loader";
 
@@ -31,14 +33,18 @@ function App() {
 
   const {
     solved,
+    optionalSolved,
     percent,
     completedDays,
     currentStreak,
     longestStreak,
     markSolved,
+    markOptionalSolved,
     loading: progressLoading,
     error: progressError,
   } = useProgress(user);
+
+  const { coins, refreshCoins } = useCoins(user);
 
   const {
     days,
@@ -99,6 +105,23 @@ function App() {
     }
   }
 
+  // Submit optional question and refresh coins
+  async function handleOptionalSolve(questionId) {
+    const result = await markOptionalSolved(questionId);
+
+    if (!result.ok) {
+      setNotice(result.error);
+      return;
+    }
+
+    if (result.coinsAwarded > 0) {
+      await refreshCoins();
+      setNotice(`+${result.coinsAwarded} Goldie Coins!`);
+    } else {
+      setNotice("Optional question marked as submitted!");
+    }
+  }
+
   async function logout() {
     await clearAuth();
     navigate("auth");
@@ -126,7 +149,7 @@ function App() {
     );
   }
 
-  // Wait until backend questions and progress are fetched
+  // Wait until the backend questions and progress are fetched
   if (questionsLoading || progressLoading) {
     return <Loader />;
   }
@@ -157,6 +180,7 @@ function App() {
         completedDays={completedDays}
         percent={percent}
         user={user}
+        coins={coins}
         mobileNavOpen={mobileNavOpen}
         onToggleMobileNav={setMobileNavOpen}
         onCloseMobileNav={() => setMobileNavOpen(false)}
@@ -192,8 +216,10 @@ function App() {
           <DayDetails
             record={days.find((item) => item.day === selectedDay)}
             solved={solved.includes(selectedDay)}
+            optionalSolved={optionalSolved}
             onBack={() => navigate("roadmap")}
             onSolve={handleSolve}
+            onOptionalSolve={handleOptionalSolve}
           />
         )}
 
