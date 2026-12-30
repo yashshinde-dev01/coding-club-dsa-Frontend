@@ -37,6 +37,8 @@ export function Sidebar({
               src="/images/clublogo2.png"
               alt="Coding Club Logo"
               className="w-full h-full object-cover scale-110"
+              loading="eager"
+              decoding="async"
             />
           </div>
 
