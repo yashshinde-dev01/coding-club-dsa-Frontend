@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import MainLayout from "./components/layout/MainLayout";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
@@ -8,6 +9,7 @@ import Dashboard from "./pages/Dashboard";
 import Roadmap from "./pages/Roadmap";
 import DayDetails from "./pages/DayDetails";
 import RevisionSheet from "./pages/RevisionSheet";
+import RulebookPrizes from "./pages/RulebookPrizes";
 import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
 import { useAuth } from "./hooks/useAuth";
@@ -265,6 +267,8 @@ function App() {
           <ProgressView solved={solved} percent={percent} days={days} />
         )}
 
+        {page === "rulebook-prizes" && <RulebookPrizes />}
+
         {page === "profile" && <Profile user={user} onLogout={logout} />}
 
         {![
@@ -273,6 +277,7 @@ function App() {
           "day",
           "revision-sheet",
           "progress",
+          "rulebook-prizes",
           "profile",
         ].includes(page) && (
           <NotFound onGoHome={() => navigate("dashboard")} />

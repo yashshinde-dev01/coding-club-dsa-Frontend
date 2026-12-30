@@ -9,6 +9,7 @@ export const navItems = [
   ["roadmap", "50-Day Roadmap"],
   ["revision-sheet", "Revision Sheet"],
   ["progress", "Progress"],
+  ["rulebook-prizes", "Rulebook & Prizes"],
   ["profile", "Profile"],
 ];
 
