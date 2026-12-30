@@ -7,6 +7,7 @@ export const demoSolved = [1, 2, 3]; // Sample only; no progress is sent to a se
 export const navItems = [
   ["dashboard", "Dashboard"],
   ["roadmap", "50-Day Roadmap"],
+  ["revision-sheet", "Revision Sheet"],
   ["progress", "Progress"],
   ["profile", "Profile"],
 ];
@@ -119,6 +120,7 @@ export const roadmapDays = Array.from({ length: 50 }, (_, index) => {
   const day = index + 1;
   const phase = phases.find(({ range }) => day >= range[0] && day <= range[1]);
   const topic = phase.name;
+
   return {
     day,
     topic,

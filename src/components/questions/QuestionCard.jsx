@@ -1,10 +1,12 @@
-
 import { useState } from "react";
 
 export function QuestionCard({
   question,
   submitted = false,
   onSubmit,
+  bookmarked = false,
+  onToggleBookmark,
+  bookmarkLoading = false,
 }) {
   const [submitting, setSubmitting] = useState(false);
 
@@ -52,6 +54,19 @@ export function QuestionCard({
               ? "Submitted"
               : "Mark submitted"}
         </label>
+
+        <button
+          type="button"
+          disabled={bookmarkLoading || !onToggleBookmark}
+          onClick={() => onToggleBookmark(question._id)}
+          className="border-0 bg-transparent text-[10px] font-semibold text-[#647386] whitespace-nowrap cursor-pointer disabled:opacity-50"
+        >
+          {bookmarkLoading
+            ? "Saving..."
+            : bookmarked
+              ? "★ Saved"
+              : "☆ Save"}
+        </button>
 
         <a
           href={question.problemLink}

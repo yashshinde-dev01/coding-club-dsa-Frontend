@@ -1,4 +1,3 @@
-
 import SolveButton from "../components/questions/SolveButton";
 import QuestionList from "../components/questions/QuestionList";
 import { formatDayNumber } from "../utils/formatters";
@@ -10,6 +9,9 @@ export function DayDetails({
   onBack,
   onSolve,
   onOptionalSolve,
+  isBookmarked,
+  onToggleBookmark,
+  bookmarkLoading,
 }) {
   if (!record) {
     return (
@@ -119,6 +121,19 @@ export function DayDetails({
               onSolve={onSolve}
               className="max-[580px]:flex-1"
             />
+
+            <button
+              type="button"
+              disabled={bookmarkLoading}
+              onClick={() => onToggleBookmark(question._id)}
+              className="border border-[#dfe4ea] bg-white text-[#415368] rounded-[7px] px-[14px] py-[10px] text-[11px] font-[650] cursor-pointer disabled:opacity-50"
+            >
+              {bookmarkLoading
+                ? "Saving..."
+                : isBookmarked(question._id)
+                  ? "★ Saved"
+                  : "☆ Save"}
+            </button>
           </div>
 
           <p className="text-[9px] text-[#9aa3ad] mt-[14px] mb-0 leading-[1.65]">
@@ -131,6 +146,9 @@ export function DayDetails({
         questions={record.optionalQuestions}
         optionalSolved={optionalSolved}
         onOptionalSolve={onOptionalSolve}
+        isBookmarked={isBookmarked}
+        onToggleBookmark={onToggleBookmark}
+        bookmarkLoading={bookmarkLoading}
       />
     </>
   );

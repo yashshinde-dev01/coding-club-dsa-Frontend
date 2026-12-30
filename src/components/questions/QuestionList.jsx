@@ -1,10 +1,12 @@
-
 import QuestionCard from "./QuestionCard";
 
 export function QuestionList({
   questions = [],
   optionalSolved = [],
   onOptionalSolve,
+  isBookmarked,
+  onToggleBookmark,
+  bookmarkLoading,
 }) {
   return (
     <section>
@@ -30,6 +32,9 @@ export function QuestionList({
             question={question}
             submitted={optionalSolved.includes(String(question._id))}
             onSubmit={() => onOptionalSolve(question._id)}
+            bookmarked={isBookmarked(question._id)}
+            onToggleBookmark={onToggleBookmark}
+            bookmarkLoading={bookmarkLoading}
           />
         ))}
       </div>

@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import MainLayout from "./components/layout/MainLayout";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
@@ -8,12 +7,14 @@ import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import Roadmap from "./pages/Roadmap";
 import DayDetails from "./pages/DayDetails";
+import RevisionSheet from "./pages/RevisionSheet";
 import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
 import { useAuth } from "./hooks/useAuth";
 import { useProgress } from "./hooks/useProgress";
 import { useQuestions } from "./hooks/useQuestions";
 import { useCoins } from "./hooks/useCoins";
+import { useRevisionSheet } from "./hooks/useRevisionSheet";
 import { navItems } from "./utils/constants";
 import Loader from "./components/common/Loader";
 
@@ -55,6 +56,14 @@ function App() {
     loading: questionsLoading,
     error: questionsError,
   } = useQuestions();
+
+  const {
+    bookmarks,
+    loading: revisionSheetLoading,
+    addBookmark,
+    removeBookmark,
+    isBookmarked,
+  } = useRevisionSheet(user);
 
   function navigate(next) {
     setPage(next);
@@ -120,6 +129,24 @@ function App() {
     } else {
       setNotice("Optional question marked as submitted!");
     }
+  }
+
+  // Add or remove a question from the personal Revision Sheet
+  async function handleToggleBookmark(questionId) {
+    const result = isBookmarked(questionId)
+      ? await removeBookmark(questionId)
+      : await addBookmark(questionId);
+
+    if (!result.ok) {
+      setNotice(result.error);
+      return;
+    }
+
+    setNotice(
+      isBookmarked(questionId)
+        ? "Question removed from Revision Sheet."
+        : "Question added to Revision Sheet!",
+    );
   }
 
   async function logout() {
@@ -220,6 +247,17 @@ function App() {
             onBack={() => navigate("roadmap")}
             onSolve={handleSolve}
             onOptionalSolve={handleOptionalSolve}
+            isBookmarked={isBookmarked}
+            onToggleBookmark={handleToggleBookmark}
+            bookmarkLoading={revisionSheetLoading}
+          />
+        )}
+
+        {page === "revision-sheet" && (
+          <RevisionSheet
+            bookmarks={bookmarks}
+            loading={revisionSheetLoading}
+            onRemoveBookmark={handleToggleBookmark}
           />
         )}
 
@@ -229,9 +267,16 @@ function App() {
 
         {page === "profile" && <Profile user={user} onLogout={logout} />}
 
-        {!["dashboard", "roadmap", "day", "progress", "profile"].includes(
-          page,
-        ) && <NotFound onGoHome={() => navigate("dashboard")} />}
+        {![
+          "dashboard",
+          "roadmap",
+          "day",
+          "revision-sheet",
+          "progress",
+          "profile",
+        ].includes(page) && (
+          <NotFound onGoHome={() => navigate("dashboard")} />
+        )}
       </MainLayout>
     </ProtectedRoute>
   );
