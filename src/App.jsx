@@ -11,6 +11,8 @@ import DayDetails from "./pages/DayDetails";
 import RevisionSheet from "./pages/RevisionSheet";
 import RulebookPrizes from "./pages/RulebookPrizes";
 import Profile from "./pages/Profile";
+import AdminStats from "./pages/AdminStats";
+import StudentManagement from "./pages/StudentManagement";
 import NotFound from "./pages/NotFound";
 import { useAuth } from "./hooks/useAuth";
 import { useProgress } from "./hooks/useProgress";
@@ -271,6 +273,14 @@ function App() {
 
         {page === "profile" && <Profile user={user} onLogout={logout} />}
 
+        {page === "admin-stats" && user?.role === "admin" && (
+          <AdminStats />
+        )}
+
+        {page === "student-management" && user?.role === "admin" && (
+          <StudentManagement />
+        )}
+
         {![
           "dashboard",
           "roadmap",
@@ -279,6 +289,9 @@ function App() {
           "progress",
           "rulebook-prizes",
           "profile",
+          ...(user?.role === "admin"
+            ? ["admin-stats", "student-management"]
+            : []),
         ].includes(page) && (
           <NotFound onGoHome={() => navigate("dashboard")} />
         )}

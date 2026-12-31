@@ -1,3 +1,4 @@
+
 import { formatUserInitial } from "../../utils/formatters";
 import { TOTAL_DAYS } from "../../utils/constants";
 import ProgressBar from "../common/ProgressBar";
@@ -81,6 +82,49 @@ export function Sidebar({
               </button>
             );
           })}
+
+          {/* Admin-only navigation */}
+          {user?.role === "admin" && (
+            <>
+              <button
+                type="button"
+                className={`border-0 text-left flex items-center gap-[12px] px-[13px] py-[12px] rounded-[8px] text-[13px] cursor-pointer transition-[background-color,color] duration-150 ${
+                  page === "admin-stats"
+                    ? "bg-[#edf2f8] text-[#29496f] font-bold hover:bg-[#edf2f8] hover:text-[#29496f]"
+                    : "bg-transparent text-[#66717e] font-[550] hover:bg-[#f5f7fa] hover:text-[#263d5a]"
+                }`}
+                onClick={() => onNavigate("admin-stats")}
+              >
+                <span
+                  className={`w-[6px] h-[6px] rounded-full ${
+                    page === "admin-stats"
+                      ? "bg-[#426b9e]"
+                      : "bg-[#c3cad3]"
+                  }`}
+                />
+                Admin Stats
+              </button>
+
+              <button
+                type="button"
+                className={`border-0 text-left flex items-center gap-[12px] px-[13px] py-[12px] rounded-[8px] text-[13px] cursor-pointer transition-[background-color,color] duration-150 ${
+                  page === "student-management"
+                    ? "bg-[#edf2f8] text-[#29496f] font-bold hover:bg-[#edf2f8] hover:text-[#29496f]"
+                    : "bg-transparent text-[#66717e] font-[550] hover:bg-[#f5f7fa] hover:text-[#263d5a]"
+                }`}
+                onClick={() => onNavigate("student-management")}
+              >
+                <span
+                  className={`w-[6px] h-[6px] rounded-full ${
+                    page === "student-management"
+                      ? "bg-[#426b9e]"
+                      : "bg-[#c3cad3]"
+                  }`}
+                />
+                Student Management
+              </button>
+            </>
+          )}
         </nav>
 
         <div className="mt-auto">
