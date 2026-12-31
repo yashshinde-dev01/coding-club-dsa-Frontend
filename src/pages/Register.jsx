@@ -91,7 +91,7 @@ export function Register({ onSubmit, onSwitchToLogin, notice }) {
         <div className="flex-1 h-px bg-[#e3e8ed]" />
       </div>
 
-      <button
+      {/* <button
         type="button"
         onClick={handleGoogleSignup}
         className="w-full h-[42px] border border-[#dfe5eb] rounded-[6px] bg-white text-[#344253] text-[11px] font-semibold flex items-center justify-center gap-[10px] hover:bg-[#f8fafc] transition-colors"
@@ -102,7 +102,7 @@ export function Register({ onSubmit, onSwitchToLogin, notice }) {
           className="w-[16px] h-[16px]"
         />
         Continue with Google
-      </button>
+      </button> */}
 
       <p className="text-center text-[10px] text-[#818c98] my-[21px]">
         Already have an account?{" "}

@@ -5,7 +5,7 @@ export function AuthLayout({ children }) {
         <div className="flex items-center gap-[11px] p-0">
           <div className="w-[44px] h-[44px] rounded-full border-2 border-black overflow-hidden shrink-0">
             <img
-              src="https://scontent.cdninstagram.com/v/t51.2885-19/383774606_630188382333668_2660391563510280691_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=111&ig_cache_key=GI7v3xbkqqsqJz0CAPPxeRoInOskbkULAAAB1501500j-ccb7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy42MjUuQzMifQ%3D%3D&_nc_ohc=dR-uK5-T1YAQ7kNvwFBdBW6&_nc_oc=AdpxDOrqgoAlP7WQshYRfymtnil1ekK2JEMMAr3HafgJVE5ezgrEziSVvq3xTv7DUk0&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_ss=7bb8c&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQUCTnF76Dg_Z4rdhfzMSXNJVsJDyJrrUkAT9kd0MJyd1w&oe=6B341416"
+              src="/images/clublogo2.png"
               alt="Coding Club Logo"
               className="w-full h-full object-cover scale-110"
             />
