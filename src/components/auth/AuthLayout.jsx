@@ -2,24 +2,6 @@ export function AuthLayout({ children }) {
   return (
     <div className="min-h-screen grid grid-cols-[minmax(340px,0.85fr)_1.15fr] max-[800px]:grid-cols-1 bg-white">
       <section className="bg-[#294768] text-white py-[35px] px-[8%] flex flex-col justify-between min-h-screen max-[800px]:hidden">
-        <div className="flex items-center gap-[11px] p-0">
-          <div className="w-[44px] h-[44px] rounded-full border-2 border-black overflow-hidden shrink-0">
-            <img
-              src="/images/clublogo2.png"
-              alt="Coding Club Logo"
-              className="w-full h-full object-cover scale-110"
-            />
-          </div>
-
-          <div>
-            <strong className="block text-[15px] tracking-[-0.2px] text-white">
-              Coding Club
-            </strong>
-            <span className="block text-[#c1cfdd] text-[10px] mt-[3px] tracking-[0.2px]">
-              50-Day DSA Challenge
-            </span>
-          </div>
-        </div>
 
         <div className="max-w-[430px] my-auto">
           <span className="text-[10px] font-[750] tracking-[1.15px] text-[#bdcddd]">
